@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --color-forest: #1f4d2b;
+      --color-leaf: #3f8f4f;
+      --color-mint: #bfe3b4;
+      --color-paper: #f4f7f2;
+      --color-line: #dfe8dc;
+      --color-muted: #4d5f52;
+      --color-danger: #9b1c1c;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+
+    body { font-family: var(--font-sans); }
+    .bg-forest { background-color: var(--color-forest); }
+    .hover\:bg-leaf:hover { background-color: var(--color-leaf); }
+    .bg-mint\/40 { background-color: rgb(191 227 180 / 0.4); }
+    .bg-paper { background-color: var(--color-paper); }
+    .text-forest { color: var(--color-forest); }
+    .text-muted { color: var(--color-muted); }
+    .text-danger { color: var(--color-danger); }
+    .border-line { border-color: var(--color-line); }
+  </style>
+</head>
+<body class="bg-paper text-gray-900">
+
+  <header class="sticky top-0 z-50 flex items-center justify-between bg-forest shadow-md transition">
+    <a href="#" aria-label="FloraDesk, accueil">
+      <img src="img/floradesk-logo.svg" alt="FloraDesk" class="w-52 md:w-64">
+    </a>
+
+    <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"
+            class="mr-4 rounded-lg p-2 text-white transition hover:bg-white/10 md:hidden">
+      <svg id="icon-open" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icon-close" class="hidden h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <nav id="menu" aria-label="Navigation principale"
+         class="hidden absolute left-0 top-full z-10 w-full flex-col gap-1 bg-forest p-4 shadow-lg md:static md:flex md:w-auto md:flex-row md:items-center md:gap-5 md:p-0 md:pr-14 md:shadow-none">
+      <a href="#kpi" class="rounded-lg px-3 py-2 text-white transition hover:bg-white/10">Tableau de bord</a>
+      <a href="#meteo" class="rounded-lg px-3 py-2 text-white transition hover:bg-white/10">Météo</a>
+      <a href="#stock" class="rounded-lg px-3 py-2 text-white transition hover:bg-white/10">Inventaire</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-8 p-4 sm:p-8">
+
+    <!-- KPIs -->
+    <section id="kpi" aria-label="Indicateurs du stock" aria-live="polite"
+             class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+        <span class="block text-sm text-muted">Références</span>
+        <strong id="kpi-refs" class="mt-1 block text-3xl text-forest">0</strong>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+        <span class="block text-sm text-muted">Unités en stock</span>
+        <strong id="kpi-units" class="mt-1 block text-3xl text-forest">0</strong>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+        <span class="block text-sm text-muted">Valeur totale</span>
+        <strong id="kpi-value" class="mt-1 block text-3xl text-forest">0 DH</strong>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+        <span class="block text-sm text-muted">Stocks critiques</span>
+        <strong id="kpi-critical" class="mt-1 block text-3xl text-danger">0</strong>
+      </div>
+    </section>
+
+    <!-- Météo -->
+    <section id="meteo" aria-label="Météo de la pépinière"
+             class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:shadow-md">
+      <div class="flex min-w-[200px] flex-col gap-1.5">
+        <label for="ville" class="text-sm font-medium">Ville de la pépinière</label>
+        <select id="ville" class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+          <option>Agadir</option>
+          <option>Rabat</option>
+          <option>Marrakech</option>
+          <option>Casablanca</option>
+          <option>Nador</option>
+          <option>Safi</option>
+        </select>
+      </div>
+
+      <p id="meteo-loader" class="hidden text-sm text-muted">Chargement…</p>
+      <p id="meteo-error" role="alert" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-danger"></p>
+
+      <div id="meteo-data" class="flex flex-wrap items-center gap-8">
+        <div>
+          <span class="block text-sm text-muted">Température</span>
+          <strong id="meteo-temp" class="text-3xl">--</strong>
+        </div>
+        <div>
+          <span class="block text-sm text-muted">Vent</span>
+          <strong id="meteo-wind" class="text-3xl">--</strong>
+        </div>
+        <div>
+          <span class="block text-sm text-muted">Précipitations</span>
+          <strong id="meteo-rain" class="text-3xl">--</strong>
+        </div>
+      </div>
+
+      <p id="meteo-tip" class="max-w-xs rounded-xl bg-mint/40 px-4 py-3 text-sm font-medium text-forest">
+        Choisis une ville.
+      </p>
+    </section>
+
+    <!-- Barre de contrôle + Grille d'inventaire -->
+    <section id="stock" aria-label="Inventaire des plantes" class="space-y-6">
+      <div class="flex flex-wrap items-end gap-3">
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="search" class="text-sm font-medium">Rechercher</label>
+          <input id="search" type="search" placeholder="Nom commun ou scientifique"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+
+        <div class="flex w-full flex-col gap-1.5 sm:w-auto">
+          <label for="category" class="text-sm font-medium">Catégorie</label>
+          <select id="category" class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+            <option value="all">Toutes</option>
+            <option>Plante d'intérieur</option>
+            <option>Aromatique</option>
+            <option>Arbre fruitier</option>
+            <option>Succulente</option>
+          </select>
+        </div>
+
+        <div class="flex w-full flex-col gap-1.5 sm:w-auto">
+          <label for="sort" class="text-sm font-medium">Trier par</label>
+          <select id="sort" class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+            <option value="name-asc">Nom A-Z</option>
+            <option value="name-desc">Nom Z-A</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="qty-asc">Quantité croissante</option>
+            <option value="qty-desc">Quantité décroissante</option>
+          </select>
+        </div>
+
+        <button id="add-btn" type="button"
+                class="h-11 w-full rounded-xl bg-forest px-5 font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-leaf hover:shadow-md sm:w-auto">
+          + Ajouter une plante
+        </button>
+      </div>
+
+      <!-- Grille des cartes plantes -->
+      <div id="plants-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+
+  </main>
+
+
+  <footer class="mt-10 border-t border-line bg-forest text-white shadow-sm transition">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-center sm:flex-row sm:px-8 sm:text-left">
+      <div>
+        <p class="font-semibold tracking-wide text-mint">FloraDesk</p>
+        <p class="text-sm text-white/80">Gestion de pépinière & météo agricole</p>
+      </div>
+
+      <nav aria-label="Navigation pied de page" class="flex flex-wrap items-center justify-center gap-5 text-sm">
+        <a href="#kpi" class="text-white/90 transition hover:text-mint">Tableau de bord</a>
+        <a href="#meteo" class="text-white/90 transition hover:text-mint">Météo</a>
+        <a href="#stock" class="text-white/90 transition hover:text-mint">Inventaire</a>
+      </nav>
+      <p class="text-xs text-white/75">© 2026 FloraDesk — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,3 +1,15 @@
+import { getPlants } from './api.js';
+import { addCards, plantsCount } from './state.js';
+
+async function init() {
+    const plants = await getPlants();
+    addCards(plants);
+}
+
+init();
+
+console.log(plantsCount(await getPlants()));
+
 const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');
 const iconOpen = document.getElementById('icon-open');
@@ -17,3 +29,16 @@ for (let i = 0; i < links.length; i++) {
     iconClose.classList.add('hidden');
   });
 }
+
+const addButton = document.getElementById('add-btn');
+const formContainer = document.getElementById('form-container');
+
+addButton.addEventListener('click', () => {
+  formContainer.classList.remove('hidden');
+});
+
+const cancelButton = document.getElementById('cancel');
+
+cancelButton.addEventListener('click', () => {
+  formContainer.classList.add('hidden');
+});

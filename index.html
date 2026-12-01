@@ -152,10 +152,55 @@
         </button>
       </div>
 
-      <!-- Grille des cartes plantes -->
-      <div id="plants-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
-    </section>
+      <div id="form-container" class="hidden">
+        <div class="mt-6 rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:shadow-md">
+         <h1 class="text-xl font-semibold text-center items-center pb-6">Ajouter une plante</h1>
 
+
+         <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="name" class="text-sm font-medium">name</label>
+          <input id="name" type="text" placeholder="Nom de la plante"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="scientificName" class="text-sm font-medium">scientific Name</label>
+          <input id="scientificName" type="text" placeholder="Nom scientifique"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="category" class="text-sm font-medium">category</label>
+          <input id="category" type="text" placeholder="Catégorie"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="quantity" class="text-sm font-medium">quantity</label>
+          <input id="quantity" type="number" placeholder="Quantité"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1.5">
+          <label for="price" class="text-sm font-medium">price</label>
+          <input id="price" type="number" placeholder="Prix"
+                 class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+        </div>
+
+    
+        <div class="flex min-w-[220px] flex-1 mt-6.5 gap-1.5">
+    <button id="cancel" type="button" class="h-11 flex-1 rounded-xl border border-forest font-semibold text-forest shadow-sm transition duration-200 hover:-translate-y-0.5 hover:text-white hover:bg-leaf hover:shadow-md">
+        annuler
+    </button>
+    <button id="ajout" type="button" class="h-11 flex-1 bg-[#1f4d2b] rounded-xl border border-forest font-semibold text-white font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-leaf hover:shadow-md">
+        Ajouter
+    </button>
+     </div>
+
+    </div>
+      </div>
+
+      <!-- Grille des cartes plantes -->
+    </section>
+    
+    <section id="card-container" class="grid grid-cols-1 gap-4 mt-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></section>
   </main>
 
 
@@ -175,6 +220,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

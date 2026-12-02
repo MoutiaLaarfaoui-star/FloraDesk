@@ -1,3 +1,5 @@
+export let stockcritical = 0;
+
 export function addCards(plants) {
   const cardContainer = document.getElementById('card-container');
   cardContainer.innerHTML = '';
@@ -34,6 +36,7 @@ export function addCards(plants) {
         'rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-danger';
       cardDanger.textContent = 'Stock critique';
       cardInfo.appendChild(cardDanger);
+        stockcritical++;
     }
 
     // Titre et nom scientifique
@@ -72,6 +75,55 @@ export function addCards(plants) {
     modifyBtn.type = 'button';
     modifyBtn.className = 'h-11 flex-1 rounded-xl border border-forest font-semibold text-forest transition hover:bg-forest hover:text-white';
     modifyBtn.textContent = 'Modifier';
+
+    modifyBtn.addEventListener('click', () => {
+      document.querySelector('#stock')?.scrollIntoView({ behavior: 'smooth' });
+      const formContainer = document.getElementById('form-container');
+      formContainer.classList.remove('hidden');
+      document.getElementById('modifier').classList.remove('hidden');
+      document.getElementById('ajout').classList.add('hidden');
+
+       const nameInput = document.getElementById('name');
+       const scientificNameInput = document.getElementById('scientificName');
+       const categoryInput = document.getElementById('ca');
+       const quantityInput = document.getElementById('quantity');
+       const priceInput = document.getElementById('price');
+      nameInput.value = plant.name;
+      scientificNameInput.value = plant.scientificName;
+      categoryInput.value = plant.category;
+      quantityInput.value = plant.quantity;
+      priceInput.value = plant.price;
+
+        const modifierButton = document.getElementById('modifier');
+
+        modifierButton.addEventListener('click', () => {
+            cardNumber.textContent = quantityInput.value;
+            cardPrice.textContent = `${priceInput.value} DH`;
+            cardCategory.textContent = categoryInput.value;
+            cardTitle.textContent = nameInput.value;
+            cardDescription.textContent = scientificNameInput.value;
+
+            if (quantityInput.value <= 5) {
+                const cardDanger = document.createElement('span');
+                cardDanger.className =
+                'rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-danger';
+                cardDanger.textContent = 'Stock critique';
+                cardInfo.appendChild(cardDanger);
+                stockcritical++;
+            } else { 
+                const cardDanger = cardInfo.querySelector('.bg-red-100');
+                if (cardDanger) {
+                    cardInfo.removeChild(cardDanger);
+                    stockcritical--;
+                }
+            }
+            quantityInput.value = '';
+            priceInput.value = '';
+            categoryInput.value = '';
+            nameInput.value = '';
+            scientificNameInput.value = '';
+        });
+    });
 
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';

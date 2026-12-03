@@ -81,14 +81,13 @@
              class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:shadow-md">
       <div class="flex min-w-[200px] flex-col gap-1.5">
         <label for="ville" class="text-sm font-medium">Ville de la pépinière</label>
-        <select id="ville" class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
-          <option>Agadir</option>
-          <option>Rabat</option>
-          <option>Marrakech</option>
-          <option>Casablanca</option>
-          <option>Nador</option>
-          <option>Safi</option>
-        </select>
+        <div class="flex gap-2">
+            <input id="ville" type="search" placeholder="Ville de la pépinière"
+                     class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
+                     <button id="search-ipa" type="button" class="h-11 flex-1 bg-[#1f4d2b] rounded-xl border border-forest font-semibold text-white font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 px-3 hover:bg-leaf hover:shadow-md">
+            search
+        </button>
+        </div>
       </div>
 
       <p id="meteo-loader" class="hidden text-sm text-muted">Chargement…</p>
@@ -131,6 +130,7 @@
             <option value="aromatic">Aromatique</option>
             <option value="fruit_tree">Arbre fruitier</option>
             <option value="succulent">Succulente</option>
+            <option value="ornementale">Plante ornementale</option>
           </select>
         </div>
 
@@ -138,6 +138,7 @@
           <label for="sort" class="text-sm font-medium">Trier par</label>
           <select id="sort" class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
             <option value="name-asc">Nom A-Z</option>
+            <option value="name-desc">Nom Z-A</option>
             <option value="price-asc">Prix croissant</option>
             <option value="price-desc">Prix décroissant</option>
             <option value="qty-asc">Quantité croissante</option>

@@ -4,15 +4,57 @@ export async function getPlants() {
   return data.plants;
 }
 
-export async function getipa(city) {
-    try {
-        const res = await fetch(`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=${city}&name=&count=1&language=en&format=json`)
+export async function getLatitude(city) {
+  try {
+    const res = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr&format=json`
+    );
+
     if (!res.ok) {
       throw new Error(`HTTP error! Status: ${res.status}`);
     }
+
     const data = await res.json();
-    } catch (error) {
-        console.error("Failed to fetch data:", error);
+
+    if (!data.results || data.results.length === 0) {
+      throw new Error("Ville introuvable");
     }
 
+    const latitude = Number(data.results[0].latitude);
+    return latitude;
+  } catch (error) {
+    console.error("Failed to get coordinates:", error);
+    return null;
+  }
+}
+
+export async function getLongitude(city) {
+  try {
+    const res = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr&format=json`
+    );
+
+    if (!res.ok) {
+      throw new Error(`HTTP error! Status: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    if (!data.results || data.results.length === 0) {
+      throw new Error("Ville introuvable");
+    }
+
+    const longitude = Number(data.results[0].longitude);
+    return longitude;
+  } catch (error) {
+    console.error("Failed to get coordinates:", error);
+    return null;
+  }
+}
+
+export async function getMethieo(lat, long){
+    
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,precipitation,wind_speed_10m`)
+    const data = await res.json();
+    return data;
 }

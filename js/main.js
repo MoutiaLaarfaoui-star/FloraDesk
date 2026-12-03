@@ -1,6 +1,7 @@
 import { addCards, plan, updateKPIs } from './state.js';
 import { RULES } from './validation.js';
 import { filterPlants, search, sortby } from './search.js';
+import { getLatitude, getMethieo, getLongitude } from './api.js';
 
 filterPlants(plan);
 sortby(plan);
@@ -98,5 +99,20 @@ priceInput.addEventListener('input', () => {
     priceError.classList.remove('hidden');
   }
 });
+const wind = document.getElementById('meteo-wind')
+const rain = document.getElementById('meteo-rain')
+const temp = document.getElementById('meteo-temp')
+const ville = document.getElementById('ville')
+const searchipa = document.getElementById('search-ipa')
+searchipa.addEventListener('click', async()=> {
+    const lat = (await getLatitude(ville.value.trim()))
+    const long = (await getLongitude(ville.value.trim()))
+    const gg = (await getMethieo(lat, long))
+
+    temp.textContent = await gg.current.temperature_2m + " °C";
+    rain.textContent = await gg.current.precipitation + " mm";
+    wind.textContent = await gg.current.wind_speed_10m + " km/h";
+    ville.value = '';
+})
 
 

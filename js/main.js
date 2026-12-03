@@ -1,11 +1,9 @@
 import { addCards, plan, updateKPIs } from './state.js';
 import { RULES } from './validation.js';
-import { filterPlants, search, sortby } from './search.js';
+import { initFilters } from './search.js';
 import { getLatitude, getMethieo, getLongitude } from './api.js';
 
-filterPlants(plan);
-sortby(plan);
-search(plan);
+initFilters(plan)
 addCards(plan);
 updateKPIs(plan);
 
@@ -112,7 +110,9 @@ searchipa.addEventListener('click', async()=> {
     temp.textContent = await gg.current.temperature_2m + " °C";
     rain.textContent = await gg.current.precipitation + " mm";
     wind.textContent = await gg.current.wind_speed_10m + " km/h";
+    console.log(plan)
     ville.value = '';
 })
+
 
 

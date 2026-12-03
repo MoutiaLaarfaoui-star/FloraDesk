@@ -21,6 +21,10 @@ export function filterPlants(arr) {
             const filteredPlants = arr.filter(plant => plant.category === "Succulente");
             addCards(filteredPlants);
             updateKPIs(filteredPlants)
+        } else if (filterbycategory.value === "ornementale") {
+            const filteredPlants = arr.filter(plant => plant.category === "Plante ornementale");
+            addCards(filteredPlants);
+            updateKPIs(filteredPlants)
         }
    })
 }
@@ -50,6 +54,7 @@ export function sortby(arr){
         const croissante = [...arr].sort((a,b) => b.quantity - a.quantity)
         const décroissante = [...arr].sort((a,b) => a.quantity - b.quantity)
         const AtoZ = [...arr].sort((a,b) => a.name.localeCompare(b.name))
+        const ZtoA = [...arr].sort((a,b) => b.name.localeCompare(a.name))
 
         if (sort.value === "price-asc") {
             addCards(croissant)
@@ -59,7 +64,9 @@ export function sortby(arr){
             addCards(décroissante)
         } else if (sort.value === "qty-desc") {
             addCards(croissante)
-        } else {
+        } else if (sort.value === "name-desc"){
+            addCards(ZtoA)
+        }else if(sort.value === "name-asc") {
            addCards(AtoZ)
         }
     })

@@ -242,10 +242,3 @@ ajout.addEventListener('click', () => {
   quantityInput.value = '';
   priceInput.value = '';
 });
-
-addCards(plan);
-
-export function plantsCount(plants) {
-    const count =  plants.length;
-    return count;
-}

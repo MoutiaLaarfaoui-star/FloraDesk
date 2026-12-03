@@ -1,12 +1,11 @@
 import { addCards, plan, updateKPIs } from './state.js';
 import { RULES } from './validation.js';
+import { filterPlants, search, sortby } from './search.js';
 
-    addCards(plan);
-
-
-
-
-
+filterPlants(plan);
+sortby(plan);
+search(plan);
+addCards(plan);
 updateKPIs(plan);
 
 const burger = document.getElementById('burger');
@@ -37,18 +36,23 @@ addButton.addEventListener('click', () => {
 });
 
 const cancelButton = document.getElementById('cancel');
-
-cancelButton.addEventListener('click', () => {
-  formContainer.classList.add('hidden');
-});
-
-console.log(RULES.name.regex.test('Rg'));
-
 const nameInput = document.getElementById('name');
 const scientificNameInput = document.getElementById('scientificName');
 const categoryInput = document.getElementById('ca');
 const quantityInput = document.getElementById('quantity');
 const priceInput = document.getElementById('price');
+
+cancelButton.addEventListener('click', () => {
+  formContainer.classList.add('hidden');
+  nameInput.value = '';
+  scientificNameInput.value = '';
+  categoryInput.value = '';
+  quantityInput.value = '';
+  priceInput.value = '';
+});
+
+console.log(RULES.name.regex.test('Rg'));
+
 
 nameInput.addEventListener('input', () => {
   const nameError = document.getElementById('name-error');

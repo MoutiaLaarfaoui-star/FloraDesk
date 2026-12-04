@@ -222,8 +222,10 @@ ajout.addEventListener('click', () => {
     document.getElementById('ajout-error').classList.remove('hidden');
     return;
   }
-
+  let index = plan.length -1;
+  let currentNumber = Number(plan[index].id.split("-")[1])
   const newPlant = {
+    id: `plt-${String(currentNumber+=1).padStart(3, "0")}`,
     name: nameInput.value.trim(),
     scientificName: scientificNameInput.value.trim(),
     category: categoryInput.value.trim(),

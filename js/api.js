@@ -39,15 +39,17 @@ export async function getLongitude(city) {
     }
 
     const data = await res.json();
-
+    
     if (!data.results || data.results.length === 0) {
       throw new Error("Ville introuvable");
     }
-
+    
     const longitude = Number(data.results[0].longitude);
     return longitude;
   } catch (error) {
+    const ville = document.getElementById('ville-error')
     console.error("Failed to get coordinates:", error);
+    ville.classList.remove('hidden') 
     return null;
   }
 }
@@ -60,4 +62,28 @@ export async function getMethieo(lat, long){
     }
     const data = await res.json();
     return data;
+}
+
+export async function getcity(city) {
+  try {
+    const res = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr&format=json`
+    );
+
+    if (!res.ok) {
+      throw new Error(`HTTP error! Status: ${res.status}`);
+    }
+
+    const data = await res.json();
+    
+    if (!data.results || data.results.length === 0) {
+      throw new Error("Ville introuvable");
+    }
+    
+   
+    return data.results[0];
+  } catch (error) {
+    console.error("Failed to get coordinates:", error);
+    return null;
+  }
 }

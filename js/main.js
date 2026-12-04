@@ -1,7 +1,7 @@
 import { addCards, plan, updateKPIs } from './state.js';
 import { RULES } from './validation.js';
 import { initFilters } from './search.js';
-import { getLatitude, getMethieo, getLongitude } from './api.js';
+import { getLatitude, getMethieo, getLongitude, getcity } from './api.js';
 
 initFilters(plan)
 addCards(plan);
@@ -102,13 +102,31 @@ const rain = document.getElementById('meteo-rain')
 const temp = document.getElementById('meteo-temp')
 const ville = document.getElementById('ville')
 const searchipa = document.getElementById('search-ipa')
+const villeError = document.getElementById('ville-error')
+ville.addEventListener('input', ()=>{
+  if (ville.value === '') {
+     villeError.classList.add('hidden')
+  }
+})
 searchipa.addEventListener('click', async()=> {
     const lat = (await getLatitude(ville.value.trim()))
     const long = (await getLongitude(ville.value.trim()))
     const gg = (await getMethieo(lat, long))
+    const city = (await getcity(ville.value.trim()))
+    const meteoCity = document.getElementById('meteo-city')
+    meteoCity.textContent = await city.country + " / " + await city.name
 
     temp.textContent = await gg.current.temperature_2m + " °C";
     rain.textContent = await gg.current.precipitation + " mm";
     wind.textContent = await gg.current.wind_speed_10m + " km/h";
+    const meteotip = document.getElementById('meteo-tip')
+    if (await gg.current.temperature_2m > 6 && await gg.current.temperature_2m <=25) {
+      meteotip.textContent = " Surveillez régulièrement les feuilles"
+    } else if(await gg.current.temperature_2m >= 26){
+      meteotip.textContent = "Arrosez tôt le matin ou tard le soir"
+    } else {
+      meteotip.textContent = "Réduisez l'arrosage"
+    }
     ville.value = '';
+
 })

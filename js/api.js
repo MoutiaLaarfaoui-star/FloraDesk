@@ -55,6 +55,9 @@ export async function getLongitude(city) {
 export async function getMethieo(lat, long){
     
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,precipitation,wind_speed_10m`)
+    if (!res.ok) {
+      throw new Error(`HTTP error! Status: ${res.status}`);
+    }
     const data = await res.json();
     return data;
 }

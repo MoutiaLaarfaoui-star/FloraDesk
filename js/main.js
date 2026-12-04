@@ -110,7 +110,6 @@ searchipa.addEventListener('click', async()=> {
     temp.textContent = await gg.current.temperature_2m + " °C";
     rain.textContent = await gg.current.precipitation + " mm";
     wind.textContent = await gg.current.wind_speed_10m + " km/h";
-    console.log(plan)
     ville.value = '';
 })
 

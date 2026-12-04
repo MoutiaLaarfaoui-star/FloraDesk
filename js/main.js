@@ -4,8 +4,8 @@ import { initFilters } from './search.js';
 import { getLatitude, getMethieo, getLongitude } from './api.js';
 
 initFilters(plan)
-addCards(plan);
-updateKPIs(plan);
+addCards(plan)
+updateKPIs(plan)
 
 const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');

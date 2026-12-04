@@ -81,17 +81,18 @@
              class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:shadow-md">
       <div class="flex min-w-[200px] flex-col gap-1.5">
         <label for="ville" class="text-sm font-medium">Ville de la pépinière</label>
-        <div class="flex gap-2">
+        <div class="flex gap-2 flex-wrap">
             <input id="ville" type="search" placeholder="Ville de la pépinière"
                      class="h-11 rounded-xl border border-gray-300 bg-white px-3 transition focus:outline-none focus:ring-1 focus:ring-[#1f4d2b]">
                      <button id="search-ipa" type="button" class="h-11 flex-1 bg-[#1f4d2b] rounded-xl border border-forest font-semibold text-white font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 px-3 hover:bg-leaf hover:shadow-md">
             search
         </button>
-        </div>
+        <p id="meteo-city" role="alert" class="max-w-xs rounded-xl bg-mint/40 px-4 py-3 text-sm font-medium text-black">Choisis une ville.</p>
       </div>
+      <p id="ville-error" class="text-red-500 text-sm hidden">Ville introuvable</p>
+    </div>
+    
 
-      <p id="meteo-loader" class="hidden text-sm text-muted">Chargement…</p>
-      <p id="meteo-error" role="alert" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-danger"></p>
 
       <div id="meteo-data" class="flex flex-wrap items-center gap-8">
         <div>
@@ -109,7 +110,7 @@
       </div>
 
       <p id="meteo-tip" class="max-w-xs rounded-xl bg-mint/40 px-4 py-3 text-sm font-medium text-forest">
-        Choisis une ville.
+        Aucun résultat.
       </p>
     </section>
 

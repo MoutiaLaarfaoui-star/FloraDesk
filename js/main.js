@@ -112,6 +112,3 @@ searchipa.addEventListener('click', async()=> {
     wind.textContent = await gg.current.wind_speed_10m + " km/h";
     ville.value = '';
 })
-
-
-

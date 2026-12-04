@@ -1,73 +1,58 @@
+
+
 import { addCards, updateKPIs } from './state.js';
-const filterbycategory = document.getElementById('category');
 
-export function filterPlants(arr) {
-   filterbycategory.addEventListener('change', () => {
-        if (filterbycategory.value === 'all') {
-            addCards(arr);
-        } else if (filterbycategory.value === 'indoor') {
-            const filteredPlants = arr.filter(plant => plant.category === "Plante d'intérieur");
-            addCards(filteredPlants);
-            updateKPIs(filteredPlants)
-        } else if (filterbycategory.value === 'aromatic') {
-            const filteredPlants = arr.filter(plant => plant.category === "Aromatique");
-            addCards(filteredPlants);
-            updateKPIs(filteredPlants)
-        } else if (filterbycategory.value === 'fruit_tree') {
-            const filteredPlants = arr.filter(plant => plant.category === "Arbre fruitier");
-            addCards(filteredPlants);
-            updateKPIs(filteredPlants)
-        } else if (filterbycategory.value === 'succulent') {
-            const filteredPlants = arr.filter(plant => plant.category === "Succulente");
-            addCards(filteredPlants);
-            updateKPIs(filteredPlants)
-        } else if (filterbycategory.value === "ornementale") {
-            const filteredPlants = arr.filter(plant => plant.category === "Plante ornementale");
-            addCards(filteredPlants);
-            updateKPIs(filteredPlants)
+const filterByCategory = document.getElementById('category');
+const searchInput = document.getElementById('search');
+const sortSelect = document.getElementById('sort');
+
+const categoryMap = {
+    indoor: "Plante d'intérieur",
+    aromatic: "Aromatique",
+    fruit_tree: "Arbre fruitier",
+    succulent: "Succulente",
+    ornementale: "Plante ornementale"
+};
+
+export function initFilters(arr) {
+    function applyAllFilters() {
+        let result = [...arr];
+
+        
+        const selectedCategory = filterByCategory.value;
+        if (selectedCategory !== 'all' && categoryMap[selectedCategory]) {
+            result = result.filter(plant => plant.category === categoryMap[selectedCategory]);
         }
-   })
-}
 
-const searchInput = document.getElementById('search')
-export function search(arr){
-     searchInput.addEventListener('input', ()=> {
-        if (searchInput.value.trim()) {
-            const mot = searchInput.value.trim();
-        let resolt = arr.filter(cl => {
-            const nom = cl.name.toLowerCase();
-            return nom.includes(mot)
-        })
-        addCards(resolt)
-        updateKPIs(resolt)
-        } else {
-            return addCards(arr);
+        
+        const query = searchInput.value.trim().toLowerCase();
+        if (query) {
+            result = result.filter(plant => plant.name.toLowerCase().includes(query));
         }
-     })
-}
 
-const sort = document.getElementById('sort')
-export function sortby(arr){
-    sort.addEventListener('change', ()=> {
-        const décroissant = [...arr].sort((a,b) => b.price - a.price)
-        const croissant = [...arr].sort((a,b) => a.price - b.price)
-        const croissante = [...arr].sort((a,b) => b.quantity - a.quantity)
-        const décroissante = [...arr].sort((a,b) => a.quantity - b.quantity)
-        const AtoZ = [...arr].sort((a,b) => a.name.localeCompare(b.name))
-        const ZtoA = [...arr].sort((a,b) => b.name.localeCompare(a.name))
-
-        if (sort.value === "price-asc") {
-            addCards(croissant)
-        } else if (sort.value === "price-desc") {
-            addCards(décroissant)
-        } else if (sort.value === "qty-asc") {
-            addCards(décroissante)
-        } else if (sort.value === "qty-desc") {
-            addCards(croissante)
-        } else if (sort.value === "name-desc"){
-            addCards(ZtoA)
-        }else if(sort.value === "name-asc") {
-           addCards(AtoZ)
+        
+        const sortValue = sortSelect.value;
+        if (sortValue === "price-asc") {
+            result.sort((a, b) => a.price - b.price);
+        } else if (sortValue === "price-desc") {
+            result.sort((a, b) => b.price - a.price);
+        } else if (sortValue === "qty-asc") {
+            result.sort((a, b) => a.quantity - b.quantity);
+        } else if (sortValue === "qty-desc") {
+            result.sort((a, b) => b.quantity - a.quantity);
+        } else if (sortValue === "name-asc") {
+            result.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sortValue === "name-desc") {
+            result.sort((a, b) => b.name.localeCompare(a.name));
         }
-    })
+
+        
+        addCards(result);
+        updateKPIs(result);
+    }
+
+    
+    filterByCategory.addEventListener('change', applyAllFilters);
+    searchInput.addEventListener('input', applyAllFilters);
+    sortSelect.addEventListener('change', applyAllFilters);
 }

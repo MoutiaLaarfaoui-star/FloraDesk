@@ -130,20 +130,3 @@ searchipa.addEventListener('click', async()=> {
     ville.value = '';
 
 })
-function getplan(catygory, plants) {
-  const arr = plants.filter(ele => ele.category === catygory)
-  const paln = []
-  for (let i = 0; i < arr.length; i++) {
-    paln.push(Number(arr[i].price))
-  }
-  return paln.reduce((a, b) => a + Number(b) , 0) / paln.length
-}
-console.log(getplan("Plante d'intérieur", plan))
-const a = getplan("Plante d'intérieur", plan)
-const card = document.createElement('h1')
-card.textContent = a
-card.className = "text-white"
-
-const cont = document.getElementById('card-cont')
-
-cont.appendChild(card)
